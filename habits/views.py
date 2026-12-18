@@ -1,6 +1,5 @@
-from django.shortcuts import render
+from django.db.models import Q
 from rest_framework import viewsets, permissions
-from rest_framework.decorators import permission_classes
 from rest_framework.pagination import PageNumberPagination
 
 from habits.models import Habit
@@ -15,13 +14,13 @@ class HabitPagination(PageNumberPagination):
 class HabitViewSet(viewsets.ModelViewSet):
     serializer_class = HabitSerializer
     pagination_class = HabitPagination
-    permission_classes = [permissions.AllowAny] #[permissions.IsAuthenticated, IsOwnerOrReadOnly]
+    permission_classes = [permissions.IsAuthenticated, IsOwnerOrReadOnly]
 
     def get_queryset(self):
-        if self.action == "list":
-            return Habit.objects.filter(user=self.request.user) | Habit.objects.filter(is_public=True)
-
-        return Habit.objects.filter(user=self.request.user)
+        # Свои привычки + публичные привычки других пользователей.
+        return Habit.objects.filter(
+            Q(user=self.request.user) | Q(is_public=True)
+        ).distinct().order_by("id")
 
 
     def perform_create(self, serializer):

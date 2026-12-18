@@ -1,7 +1,6 @@
-from datetime import timezone
-
 import requests
 from celery import shared_task
+from django.utils import timezone
 
 from config import settings
 from habits.models import Habit
@@ -30,4 +29,4 @@ def check_habits_for_reminders():
         if hasattr(habit.user, "profile") and habit.user.profile.telegram_chat_id:
             chat_id = habit.user.profile.telegram_chat_id
             text = f"Напоминание! Пора выполнить привычку: {habit.action} в {habit.place}"
-            send_telegram_message(chat_id, text)
+            send_telegram_message.delay(chat_id, text)

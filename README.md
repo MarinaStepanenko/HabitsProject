@@ -2,6 +2,12 @@
 
 Трекер полезных привычек: REST API на Django + DRF с JWT-аутентификацией и напоминаниями в Telegram через Celery.
 
+## 🎬 Демо-скринкаст
+
+Основной сценарий работы API (3 мин 16 с, Swagger UI): регистрация → JWT и Authorize → создание приятной и полезной привычки → ошибки бизнес-валидации → список привычек.
+
+▶ **[Смотреть скринкаст](https://marinastepanenko.github.io/habitsproject-demo/)**
+
 ## Стек
 
 - Python, Django 6, Django REST Framework

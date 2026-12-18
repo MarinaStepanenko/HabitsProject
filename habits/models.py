@@ -11,7 +11,7 @@ class Habit(models.Model):
                              related_name="habits",
                              verbose_name="Пользователь"
                              )
-    place = models.CharField(max_length=250, verbose_name="место"),
+    place = models.CharField(max_length=250, verbose_name="место")
     time = models.DateTimeField(verbose_name="Время")
     action = models.CharField(max_length=350, verbose_name="Действие")
     is_pleasant = models.BooleanField(default=False, verbose_name="Признак приятной привычки")
@@ -25,6 +25,9 @@ class Habit(models.Model):
         verbose_name="Время на выполнение в секундах"
     )
     is_public = models.BooleanField(default=False, verbose_name="Признак публичности привычки")
+
+    class Meta:
+        ordering = ["id"]
 
     def clean(self):
         if self.related_habit and self.reward:
